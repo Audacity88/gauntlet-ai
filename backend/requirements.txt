@@ -21,6 +21,12 @@ gotrue>=0.5.4
 postgrest>=0.10.6
 storage3>=0.3.5
 
+# Database / RAG (required at import for chat/RAG routes — previously missing,
+# which caused Render startup to exit with status 1 via ModuleNotFoundError)
+sqlalchemy>=2.0.0
+greenlet>=3.0.0
+numpy>=1.24.0
+
 # Environment and utils
 python-dotenv>=0.19.0
 filetype>=1.2.0,<2.0.0

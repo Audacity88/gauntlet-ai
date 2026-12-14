@@ -241,5 +241,6 @@ if __name__ == "__main__":
     print("\nUse your Supabase token in the Authorization header:")
     print('Authorization: Bearer <your-supabase-token>')
     
-    # Run the server
-    uvicorn.run(app, host="0.0.0.0", port=8000) 
+    # Run the server (honor Render's $PORT when present)
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(app, host="0.0.0.0", port=port) 

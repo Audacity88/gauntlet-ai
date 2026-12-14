@@ -17,11 +17,19 @@ import json
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-# Add detailed logging of environment and settings
+# Log configuration without assuming secrets are present (empty on degraded boot)
+_openai_env = os.environ.get("OPENAI_API_KEY") or ""
+_openai_settings = settings.OPENAI_API_KEY or ""
 logger.info("Environment variables:")
-logger.info(f"OPENAI_API_KEY from env: {os.environ.get('OPENAI_API_KEY', 'Not set')[:8]}...")
-logger.info(f"OPENAI_API_KEY from settings: {settings.OPENAI_API_KEY[:8]}...")
-logger.info(f"Environment: {settings.ENVIRONMENT}")
+logger.info(
+    "OPENAI_API_KEY from env: %s",
+    f"{_openai_env[:8]}..." if _openai_env else "Not set",
+)
+logger.info(
+    "OPENAI_API_KEY from settings: %s",
+    f"{_openai_settings[:8]}..." if _openai_settings else "Not set",
+)
+logger.info("Environment: %s", settings.ENVIRONMENT)
 
 class UserSummaryRequest(BaseModel):
     """Request model for user summary."""
