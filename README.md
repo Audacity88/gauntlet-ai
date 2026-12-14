@@ -169,15 +169,20 @@ gauntlet-ai/
 
 ## 🌐 Deployment Notes
 
+- **Render API:** `https://gauntlet-ai.onrender.com` (Blueprint: `render.yaml`, health check `/health`)
 - **Vercel:** Previous deployment at `chatgenius-theta.vercel.app` is no longer active
 - **GitHub Pages:** Static site at [audacity88.github.io/chatgenius](https://audacity88.github.io/chatgenius) serves an older build pointing to a deleted Supabase project
 
-To deploy:
+To deploy the API on Render:
 1. Set up a Supabase project with proper schema
-2. Configure environment variables in your hosting platform
-3. Build frontend with production env vars: `VITE_SUPABASE_URL=... npm run build`
-4. Deploy `frontend/dist/` to static host
-5. Deploy backend to a Python-compatible platform (Railway, Fly.io, etc.)
+2. In the Render dashboard for `gauntlet-ai`, set env vars from `.env.example` (`SUPABASE_*`, `OPENAI_API_KEY`, `SECRET_KEY`)
+3. Ensure build/start match `render.yaml` (`rootDir: backend`, `uvicorn app.main:app --host 0.0.0.0 --port $PORT`)
+4. Confirm Health Check Path is `/health`, then Manual Deploy
+5. If the Supabase free project is paused, un-pause it (or restore) so chat/auth work
+
+To deploy the frontend:
+1. Build with production env vars: `VITE_SUPABASE_URL=... npm run build` (from `frontend/`)
+2. Deploy `frontend/dist/` to a static host and point `VITE_API_URL` at the Render service
 
 ## 📝 Development Notes
 

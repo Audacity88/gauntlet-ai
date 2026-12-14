@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 import logging
 from app.api.endpoints import files, messages, chat
+from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -8,7 +9,14 @@ api_router = APIRouter()
 
 @api_router.get("/health")
 async def health_check():
-    return {"status": "healthy"}
+    missing = settings.missing_required_settings
+    if missing:
+        return {
+            "status": "degraded",
+            "configured": False,
+            "missing_env": missing,
+        }
+    return {"status": "healthy", "configured": True}
 
 # Log available routes
 logger.info("Registering API routes:")
